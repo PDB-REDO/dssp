@@ -43,7 +43,7 @@ cmake --install build
 Python module
 -------------
 
-Since version 4.5.2 it is possible to build a Python module to directy work
+Since version 4.5.2 it is possible to build a Python module to directly work
 with DSSP info inside your Python scripts. To build and install the Python
 module use the following commands instead:
 
