@@ -88,7 +88,7 @@ find_package(Mrc)
 if(MRC_FOUND)
 	option(USE_RSRC "Use mrc to create resources" ON)
 else()
-	message(WARNING "Not using resources since mrc was not found")
+	message(STATUS "dssp: Not using resources since mrc was not found")
 endif()
 
 set(CMAKE_THREAD_PREFER_PTHREAD)
@@ -121,7 +121,7 @@ target_include_directories(mkdssp PRIVATE ${PROJECT_BINARY_DIR})
 target_link_libraries(mkdssp PRIVATE dssp cifpp::cifpp libmcfp::libmcfp dssp::dssp)
 
 if(USE_RSRC)
-	message("Using resources compiled with ${MRC}")
+	message("dssp: Using resources compiled with ${MRC}")
 	mrc_target_resources(mkdssp ${CIFPP_SHARE_DIR}/mmcif_pdbx.dic ${CIFPP_SHARE_DIR}/mmcif_ddl.dic)
 endif()
 
