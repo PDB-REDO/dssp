@@ -129,7 +129,7 @@ int d_main(int argc, const char *argv[])
 
 	try
 	{
-		gxrio::ifstream in(config.operands().front());
+		cif::gzio::ifstream in(config.operands().front());
 		if (not in.is_open())
 		{
 			std::cerr << "Could not open file\n";
@@ -205,7 +205,7 @@ int d_main(int argc, const char *argv[])
 
 	if (not output.empty())
 	{
-		gxrio::ofstream out(output);
+		cif::gzio::ofstream out(output);
 
 		if (not out.is_open())
 		{
