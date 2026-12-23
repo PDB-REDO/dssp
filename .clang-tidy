@@ -1,5 +1,6 @@
 Checks: '-*,
          bugprone-*,
+         -bugprone-signed-bitwise,
          -bugprone-easily-swappable-parameters,
          cert-*,
          modernize*,

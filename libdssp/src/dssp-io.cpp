@@ -83,11 +83,11 @@ std::string ResidueToDSSPLine(const dssp::residue_info &info)
 	{
 		switch (info.helix(helixType))
 		{
-			case dssp::helix_position_type::None: helix[static_cast<int>(helixType)] = ' '; break;
-			case dssp::helix_position_type::Start: helix[static_cast<int>(helixType)] = '>'; break;
-			case dssp::helix_position_type::End: helix[static_cast<int>(helixType)] = '<'; break;
-			case dssp::helix_position_type::StartAndEnd: helix[static_cast<int>(helixType)] = 'X'; break;
-			case dssp::helix_position_type::Middle: helix[static_cast<int>(helixType)] = (helixType == dssp::helix_type::pp ? 'P' : static_cast<char>('3' + static_cast<int>(helixType))); break;
+			case dssp::helix_position_type::None: helix[std::to_underlying(helixType)] = ' '; break;
+			case dssp::helix_position_type::Start: helix[std::to_underlying(helixType)] = '>'; break;
+			case dssp::helix_position_type::End: helix[std::to_underlying(helixType)] = '<'; break;
+			case dssp::helix_position_type::StartAndEnd: helix[std::to_underlying(helixType)] = 'X'; break;
+			case dssp::helix_position_type::Middle: helix[std::to_underlying(helixType)] = (helixType == dssp::helix_type::pp ? 'P' : static_cast<char>('3' + std::to_underlying(helixType))); break;
 		}
 	}
 
@@ -633,24 +633,24 @@ void writeSummary(cif::datablock &db, const dssp &dssp)
 		{
 			switch (res.helix(helixType))
 			{
-				// case dssp::helix_position_type::None: helix[static_cast<int>(helixType)] = ' '; break;
+				// case dssp::helix_position_type::None: helix[std::to_underlying(helixType)] = ' '; break;
 				case dssp::helix_position_type::Start:
-					helix[static_cast<int>(helixType)] = { '>' };
+					helix[std::to_underlying(helixType)] = { '>' };
 					break;
 
 				case dssp::helix_position_type::End:
-					helix[static_cast<int>(helixType)] = { '<' };
+					helix[std::to_underlying(helixType)] = { '<' };
 					break;
 
 				case dssp::helix_position_type::StartAndEnd:
-					helix[static_cast<int>(helixType)] = { 'X' };
+					helix[std::to_underlying(helixType)] = { 'X' };
 					break;
 
 				case dssp::helix_position_type::Middle:
 					if (helixType == dssp::helix_type::pp)
-						helix[static_cast<int>(helixType)] = { 'P' };
+						helix[std::to_underlying(helixType)] = { 'P' };
 					else
-						helix[static_cast<int>(helixType)] = { static_cast<char>('3' + static_cast<int>(helixType)) };
+						helix[std::to_underlying(helixType)] = { static_cast<char>('3' + std::to_underlying(helixType)) };
 					break;
 
 				default:
